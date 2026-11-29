@@ -78,15 +78,14 @@ img { max-width: 100%; }
 
 .hero {
     position: relative;
-    padding-block: 120px 80px;
+    padding-block: 96px 48px;
     overflow: hidden;
 }
 
 .hero::before {
     content: "";
     position: absolute;
-    inset: -40% -20% auto;
-    height: 640px;
+    inset: -60% -10% 0;
     background:
         radial-gradient(closest-side at 30% 50%, rgba(139, 124, 255, 0.22), transparent),
         radial-gradient(closest-side at 70% 40%, rgba(255, 128, 96, 0.14), transparent);
@@ -394,7 +393,7 @@ kbd {
 
 @media (max-width: 560px) {
     .wrap { padding-inline: 18px; }
-    .hero { padding-block: 72px 56px; }
+    .hero { padding-block: 64px 36px; }
     .site-header nav { gap: 16px; }
     .apps { grid-template-columns: 1fr; }
 }
