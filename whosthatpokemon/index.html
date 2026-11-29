@@ -1,183 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Who's That Pokémon? - Support</title>
-    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="../assets/css/bootstrap.min.css">
-    <link rel="stylesheet" type="text/css" href="../assets/css/font-awesome.css">
-    <link rel="stylesheet" href="../assets/css/templatemo-lava.css">
-    <style>
-        body {
-            background: linear-gradient(135deg, #f5433a 0%, #e0201f 50%, #f2613a 100%);
-            min-height: 100vh;
-            padding: 40px 20px;
-        }
-        .content-wrapper {
-            max-width: 900px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 20px;
-            padding: 60px 50px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-        }
-        .back-link {
-            margin-bottom: 30px;
-        }
-        .back-link a {
-            color: #2b5cd6;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-        .back-link a:hover {
-            color: #1a3f9e;
-        }
-        .app-header {
-            text-align: center;
-            margin-bottom: 50px;
-        }
-        .app-header img {
-            width: 120px;
-            height: 120px;
-            border-radius: 25px;
-            margin-bottom: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-        .app-header h1 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: #1d1d1f;
-            margin-bottom: 10px;
-        }
-        .app-header p {
-            font-size: 1.1rem;
-            color: #6e6e73;
-        }
-        h2 {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: #1d1d1f;
-            margin-top: 40px;
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #f5f5f7;
-        }
-        h3 {
-            font-size: 1.3rem;
-            font-weight: 600;
-            color: #1d1d1f;
-            margin-top: 30px;
-            margin-bottom: 15px;
-        }
-        p, li {
-            color: #6e6e73;
-            line-height: 1.8;
-            margin-bottom: 15px;
-        }
-        ol, ul {
-            padding-left: 25px;
-            margin-bottom: 25px;
-        }
-        li {
-            margin-bottom: 10px;
-        }
-        strong {
-            color: #1d1d1f;
-            font-weight: 600;
-        }
-        a {
-            color: #2b5cd6;
-            text-decoration: none;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-        .highlight-box {
-            background: #f5f5f7;
-            padding: 25px;
-            border-radius: 12px;
-            margin: 25px 0;
-        }
-        @media (max-width: 768px) {
-            .content-wrapper {
-                padding: 40px 30px;
-            }
-            .app-header h1 {
-                font-size: 2rem;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who's That Pokémon? – Support</title>
+<meta name="description" content="Who's That Pokémon?: Guess Who with Pokémon for iPhone. How to play, help and FAQ.">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-    <div class="content-wrapper">
-        <div class="back-link">
-            <a href="/">← Back to Home</a>
-        </div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Benjamin Naro</a>
+    <nav>
+      <a href="/#apps">Apps</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+    </nav>
+  </div>
+</header>
+<section class="app-hero" style="--glow: rgba(240, 60, 50, 0.34)">
+  <img src="/assets/images/whosthatpokemon-icon.png" alt="Who's That Pokémon?">
+  <h1>Who's That Pokémon?</h1>
+  <p>Guess Who with Pokémon. Play online against a friend, side by side, or pass one phone around. The app is in Norwegian.</p>
+  <div class="jump"><a href="#how">How to play</a><a href="#modes">Game modes</a><a href="#help">Help</a><a href="#faq">FAQ</a><a href="#privacy">Privacy</a></div>
+</section>
+<main class="wrap narrow content">
+  <h2 id="how">How to play</h2>
+  <div class="steps">
+    <div class="step"><strong>1. New game</strong><p>Tap <strong>Nytt spill</strong>, choose two phones or one, then pick regions, number of cards and question mode.</p></div>
+    <div class="step"><strong>2. Invite</strong><p>Send the invitation. Your friend taps the link, or taps <strong>Bli med</strong> and types the code.</p></div>
+    <div class="step"><strong>3. Choose</strong><p>Each player picks the Pokémon they want to be, or taps <strong>Tilfeldig</strong> (random).</p></div>
+    <div class="step"><strong>4. Guess</strong><p>Ask yes/no questions and flip cards down. Press and hold a card and choose <strong>Gjett</strong> to guess. A wrong guess loses!</p></div>
+  </div>
 
-        <div class="app-header">
-            <img src="../assets/images/whosthatpokemon-icon.png" alt="Who's That Pokémon?">
-            <h1>Who's That Pokémon?</h1>
-            <p>A Guess Who-style game with Pokémon – play online against a friend. The app is in Norwegian.</p>
-        </div>
+  <h2 id="modes">Game modes</h2>
+  <div class="box">
+    <p><strong>Two phones, online.</strong> Each player has their own phone. The game is synced through iCloud, so you can play from anywhere.</p>
+    <p><strong>One phone.</strong> Pass the phone between turns. The app hides your board while you hand it over.</p>
+  </div>
+  <h3>Question modes (two phones)</h3>
+  <ul>
+    <li><strong>Bare ferdige</strong> (ready-made only): choose questions about type, region, colour, height, weight and more. The app answers them from your opponent's Pokémon, so nobody can lie, and flips the cards for you.</li>
+    <li><strong>Skriv i appen</strong> (type in the app): ready-made questions plus your own free-text questions, which your opponent answers.</li>
+    <li><strong>Prat sammen</strong> (talk together): for when you're in the same room. Ask out loud, no turns, and both can guess at any time.</li>
+  </ul>
+  <h3>Rules the host chooses</h3>
+  <ul>
+    <li><strong>Regions:</strong> Kanto to Paldea, any combination, or all of them.</li>
+    <li><strong>Cards:</strong> 16, 24, 32, 40 or 48 Pokémon on the board.</li>
+  </ul>
 
-        <h2>How to Play</h2>
-        <ol>
-            <li>Pick the Pokémon you want to be – or tap <strong>Random</strong> (Tilfeldig). Your opponent has to guess it.</li>
-            <li>One player taps <strong>New game</strong> (Nytt spill), chooses the rules and sends the invitation.</li>
-            <li>The other player opens the invitation link, or taps <strong>Join with code</strong> (Bli med med kode) and types in the code.</li>
-            <li>Take turns asking yes/no questions and flip down the Pokémon that no longer fit.</li>
-            <li>When you think you know the answer, press and hold a card and choose <strong>Guess</strong> (Gjett). A wrong guess loses the game!</li>
-        </ol>
+  <h2 id="help">Help</h2>
+  <details><summary>“Du må være logget inn i iCloud for å spille online”</summary><p>Online games use iCloud to connect the players. Open <strong>Settings</strong>, tap your name at the top and sign in with your Apple Account. Playing on one phone works without iCloud.</p></details>
+<details><summary>“Fant ikke noe spill med den koden”</summary><ul><li>Check that the code is typed correctly (letters and numbers, no spaces).</li><li>Make sure the other player has created the game and is still in it.</li></ul></details>
+<details><summary>“Dette spillet har allerede to spillere”</summary><p>Each game is for exactly two players. Create a new game to get a new code.</p></details>
+<details><summary>The pictures don't load</summary><p>Pokémon pictures are downloaded the first time they are shown. Check your internet connection.</p></details>
 
-        <h2>Rules the Host Can Choose</h2>
-        <div class="highlight-box">
-            <p><strong>Regions:</strong> Play with Pokémon from one or more regions (Kanto to Paldea), or all of them.</p>
-            <p><strong>Number of cards:</strong> 16, 24, 32, 40 or 48 Pokémon on the board.</p>
-            <p style="margin-bottom: 0;"><strong>Own questions:</strong> Allow or disallow free-text questions. Ready-made questions (type, region, colour, height, weight, legendary …) are always answered automatically by the app, so nobody can lie. Free-text questions are answered by your opponent.</p>
-        </div>
+  <h2 id="faq">FAQ</h2>
+  <details><summary>What does it cost?</summary><p>Nothing. No ads and no in-app purchases.</p></details>
+<details><summary>Do both players need the app?</summary><p>For two phones, yes, and both must be signed in to iCloud. On one phone, only one copy is needed.</p></details>
+<details><summary>Can my opponent see my Pokémon?</summary><p>No. It is shown only when the round is over.</p></details>
+<details><summary>Is the colour question always right?</summary><p>The colour comes from the official Pokédex, which lists one main colour per Pokémon. It may not match what you would call it yourself.</p></details>
+<details><summary>Is this an official Pokémon app?</summary><p>No. This is an unofficial fan-made game, not affiliated with, endorsed or sponsored by Nintendo, Game Freak, Creatures Inc. or The Pokémon Company.</p></details>
 
-        <h2>Common Issues</h2>
-        <h3>"You must be signed in to iCloud to play online"</h3>
-        <p>The game uses iCloud to connect the two players. Open <strong>Settings</strong> → your name at the top, and sign in with your Apple ID.</p>
+  <h2 id="privacy">Privacy</h2>
+  <p>No ads, analytics or tracking. Online games are stored in Apple's iCloud so both players can see them. Read the full <a href="/whosthatpokemon/privacy/">privacy policy</a>.</p>
 
-        <h3>"Could not find a game with that code"</h3>
-        <ul>
-            <li>Check that the code is typed correctly (letters and numbers, no spaces)</li>
-            <li>Make sure the other player has created the game and is waiting in the lobby</li>
-        </ul>
+  <div class="contact">
+    <div><p><strong>Questions, feedback or found a bug?</strong></p><p>Usually answered within 24–48 hours.</p></div>
+    <a class="button" style="margin:0" href="mailto:bennaro1@gmail.com">bennaro1@gmail.com</a>
+  </div>
 
-        <h3>"This game already has two players"</h3>
-        <p>Each game is for exactly two players. Create a new game to get a new code.</p>
-
-        <h3>The pictures don't load</h3>
-        <p>Pokémon pictures are downloaded from the internet the first time they are shown. Check your internet connection.</p>
-
-        <h2>FAQ</h2>
-        <p><strong>What does it cost?</strong><br>
-        The app is free, with no ads and no in-app purchases.</p>
-
-        <p><strong>Do both players need the app?</strong><br>
-        Yes. Both players need the app on their own iPhone and must be signed in to iCloud.</p>
-
-        <p><strong>Can my opponent see my Pokémon?</strong><br>
-        No. Your Pokémon is only shown to your opponent when the round is over.</p>
-
-        <p><strong>Is the colour question always right?</strong><br>
-        The colour comes from the official Pokédex, which lists one main colour per Pokémon. It may not always match what you would call it yourself.</p>
-
-        <p><strong>Is this an official Pokémon app?</strong><br>
-        No. This is an unofficial fan-made game. It is not affiliated with, endorsed or sponsored by Nintendo, Game Freak, Creatures Inc. or The Pokémon Company.</p>
-
-        <h2>Contact</h2>
-        <p>Questions, feedback or found a bug? Get in touch:</p>
-        <p>📧 Email: <a href="mailto:bennaro1@gmail.com">bennaro1@gmail.com</a></p>
-        <p>Read the <a href="./privacy/">Privacy Policy</a> for Who's That Pokémon?.</p>
-
-        <p style="font-size: 0.85rem; margin-top: 40px;">Pokémon and Pokémon character names are trademarks of Nintendo, Game Freak and Creatures Inc. Pokémon data and images are provided by <a href="https://pokeapi.co">PokéAPI</a>.</p>
-
-        <p style="text-align: center; margin-top: 50px; opacity: 0.6;"><em>Last Updated: November 2026</em></p>
-    </div>
+  <p class="fineprint" style="margin-top:40px">Pokémon and Pokémon character names are trademarks of Nintendo, Game Freak and Creatures Inc. Pokémon data and images are provided by <a href="https://pokeapi.co">PokéAPI</a>.</p>
+  <p class="updated">Last updated: November 2026</p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Benjamin Naro &middot; Norway</span>
+    <nav>
+      <a href="mailto:bennaro1@gmail.com">bennaro1@gmail.com</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>
