@@ -794,3 +794,6 @@ kbd {
 .shots-phone img { height: min(520px, 70vh); width: auto; border-radius: 30px; }
 .shots-watch img { height: min(380px, 60vh); width: auto; }
 .shots-mac img { height: min(340px, 44vw); width: auto; border-radius: 14px; }
+
+/* Figures in the content never make the page longer (they may still hang out to the sides). */
+.content.has-deco, #apps.has-deco { overflow-y: clip; overflow-x: visible; }

@@ -280,6 +280,8 @@
       if (p[5]) el.classList.add('deco-wide');
       host.classList.add('has-deco');
       host.appendChild(el);
+      // a figure that would hang below the end of its section (a short page) would make the page longer
+      if (el.offsetTop + el.offsetHeight > host.offsetHeight - 20) { el.remove(); return; }
       drifting.push({ el: el, speed: p[4], spin: p[7] || 0 });
     });
   }
