@@ -148,8 +148,9 @@ func ninja(_ out: String) {
         }
     }
     let zs = mask { _ in
-        text("Z", size: 170, center: CGPoint(x: 820, y: 860))
-        text("Z", size: 110, center: CGPoint(x: 700, y: 935))
+        // inside the circle watchOS crops the icon to
+        text("Z", size: 150, center: CGPoint(x: 765, y: 815))
+        text("Z", size: 96, center: CGPoint(x: 648, y: 900))
     }
     let headEdge = mask { $0.setLineWidth(22); $0.strokeEllipse(in: CGRect(x: 192, y: 150, width: 640, height: 640)) }
     let bg = (0..<N * N).map { i in halftone(i, coverage: 0.85, cell: 14) }
