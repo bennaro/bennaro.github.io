@@ -1,5 +1,5 @@
 // A few risograph figures in the margins: a sleeping moon, an eye, a ringed planet, swirls and sparkles,
-// drifting at their own pace as you scroll, and a paper plane that flies through the page with the scroll.
+// drifting at their own pace as you scroll. Clicks spray a little riso burst and throw a paper plane.
 // Flat inks with an off-register outline and slightly rough edges. Purely decorative: hidden from screen
 // readers, never in the way of a click, and still when reduced motion is asked for.
 (function () {
@@ -98,89 +98,52 @@
     });
   }
 
-  // ---- the plane --------------------------------------------------------------------------------------
-  // Scrolling sets where the plane is headed (across the screen and back, lower as you go down the page).
-  // The plane follows with some lag, so it glides on when you stop; its nose points where it's actually
-  // going, it rocks like paper, and when nothing happens it floats forward and slowly sinks. Behind it, a
-  // dashed trail of where it has been: longer and more spaced out the faster it flies.
+  // ---- clicks -------------------------------------------------------------------------------------
+  // The pointer is a little riso paper plane (site.css). Each click sprays a small burst of stars and dots
+  // in the inks and throws a tiny plane off from the pointer.
 
-  var plane, trail, trailPath;
-  var pos = null, vel = { x: 0, y: 0 }, angle = 0, facing = 1, drift = 0, lastScroll = 0;
-  var points = [];
+  var INKS = ['var(--pink)', 'var(--yellow)', 'var(--outline)'];
 
-  function progress() {
-    var max = document.documentElement.scrollHeight - window.innerHeight;
-    return max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-  }
-
-  function size() { return window.innerWidth < 700 ? 70 : 110; }
-
-  /// Where scrolling wants the plane: one and a half crossings over the page, a third of the way in at the top.
-  function target() {
-    var w = window.innerWidth, h = window.innerHeight, s = size();
-    var run = progress() * 1.5 + 0.35;
-    var t = run % 1;
-    var dir = Math.floor(run) % 2 === 0 ? 1 : -1;
-    var span = w + s * 2;
-    var x = dir > 0 ? -s + t * span : w + s - t * span;
-    var y = h * (0.2 + 0.5 * progress()) + Math.sin(t * Math.PI * 2) * h * 0.08;
-    return { x: x + drift * dir, y: y };
-  }
-
-  function step(now) {
-    var s = size();
-    var goal = target();
-    if (!pos) pos = { x: goal.x, y: goal.y };
-    var idle = now - lastScroll > 400;
-    if (idle) drift = Math.min(drift + 0.35, 180);    // floats on a little by itself …
-    else drift *= 0.96;
-    var sink = idle ? Math.min(40, (now - lastScroll - 400) / 60) : 0;   // … and sinks slowly
-    var nx = pos.x + (goal.x - pos.x) * 0.07;
-    var ny = pos.y + (goal.y + sink - pos.y) * 0.07 + Math.sin(now / 520) * 0.35;
-    vel = { x: nx - pos.x, y: ny - pos.y };
-    pos = { x: nx, y: ny };
-
-    var speed = Math.hypot(vel.x, vel.y);
-    if (Math.abs(vel.x) > 0.4) facing = vel.x > 0 ? 1 : -1;
-    // nose along the motion (seen in the direction it faces), eased so it turns like paper, not a needle
-    var heading = speed > 0.15 ? Math.atan2(vel.y, Math.abs(vel.x)) * 180 / Math.PI : 6;
-    heading = Math.max(-40, Math.min(40, heading));
-    angle += (heading - angle) * 0.12;
-    var roll = Math.sin(now / 340) * (8 + Math.min(speed, 12) * 1.5);  // rocking, more when it's fast
-
-    plane.style.width = s + 'px';
-    plane.style.transform = 'translate(' + (pos.x - s / 2).toFixed(1) + 'px,' + (pos.y - s * 0.4).toFixed(1) +
-      'px) perspective(400px) scaleX(' + facing + ') rotate(' + angle.toFixed(1) + 'deg) rotateX(' + roll.toFixed(1) + 'deg)';
-
-    // trail: from the tail, kept longer the faster the plane goes
-    var rad = angle * Math.PI / 180;
-    var tail = { x: pos.x - facing * Math.cos(rad) * s * 0.42, y: pos.y + 4 - Math.sin(rad) * s * 0.42, t: now };
-    points.push(tail);
-    var keep = 250 + Math.min(speed, 20) * 70;        // milliseconds of trail
-    while (points.length && now - points[0].t > keep) points.shift();
-    if (points.length > 1) {
-      var d = 'M' + points.map(function (p) { return p.x.toFixed(1) + ' ' + p.y.toFixed(1); }).join(' L');
-      trailPath.setAttribute('d', d);
-      trailPath.setAttribute('stroke-dasharray', '3 ' + (6 + Math.min(speed, 20) * 1.4).toFixed(1));
-      trail.style.opacity = Math.min(0.7, speed / 3).toFixed(2);
+  function burst(x, y) {
+    var box = document.createElement('div');
+    box.className = 'click-burst';
+    box.setAttribute('aria-hidden', 'true');
+    box.style.left = x + 'px';
+    box.style.top = y + 'px';
+    var html = '<span class="ring"></span>';
+    for (var i = 0; i < 9; i++) {
+      var a = (i / 9) * Math.PI * 2 + Math.random() * 0.5;
+      var dist = 26 + Math.random() * 22;
+      var kind = i % 3 === 0 ? 'star' : 'dot';
+      html += '<span class="' + kind + '" style="--dx:' + (Math.cos(a) * dist).toFixed(0) + 'px;--dy:' +
+        (Math.sin(a) * dist).toFixed(0) + 'px;--ink:' + INKS[i % 3] + ';--spin:' + (Math.random() * 180 - 90).toFixed(0) + 'deg"></span>';
     }
-    window.requestAnimationFrame(step);
+    box.innerHTML = html;
+    document.body.appendChild(box);
+
+    // a tiny plane thrown up and to the right, gliding down as it goes
+    var p = make('plane', '64 4 98 70');
+    p.classList.add('thrown-plane');
+    p.style.left = x + 'px';
+    p.style.top = y + 'px';
+    document.body.appendChild(p);
+
+    setTimeout(function () { box.remove(); }, 700);
+    setTimeout(function () { p.remove(); }, 1300);
   }
 
-  var queued = false;
   function frame() {
-    queued = false;
     var y = window.scrollY;
     drifting.forEach(function (d) {
       d.el.style.translate = '0 ' + (-y * d.speed).toFixed(1) + 'px';
     });
   }
 
+  var queued = false;
   function onScroll() {
-    lastScroll = performance.now();
     if (!queued) {
       queued = true;
-      window.requestAnimationFrame(frame);
+      window.requestAnimationFrame(function () { queued = false; frame(); });
     }
   }
 
@@ -194,18 +157,11 @@
     document.body.appendChild(defs);
 
     place();
-    if (!reduce) {
-      trail = document.createElement('div');
-      trail.className = 'deco-trail';
-      trail.setAttribute('aria-hidden', 'true');
-      trail.innerHTML = '<svg width="100%" height="100%"><path fill="none" stroke-linecap="round"/></svg>';
-      trailPath = trail.querySelector('path');
-      document.body.appendChild(trail);
-      plane = make('plane', '64 4 98 70');
-      plane.classList.add('deco-plane');
-      document.body.appendChild(plane);
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.requestAnimationFrame(step);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    if (!reduce && window.matchMedia('(pointer: fine)').matches) {
+      document.addEventListener('pointerdown', function (e) {
+        if (e.button === 0) burst(e.clientX, e.clientY);
+      });
     }
     frame();
   });

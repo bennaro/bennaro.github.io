@@ -594,13 +594,6 @@ kbd {
 .deco .stroke-yellow { stroke: var(--yellow); }
 .deco .trail { fill: none; stroke: var(--text); stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; opacity: 0.55; }
 
-.deco-plane {
-    position: fixed;
-    left: 0;
-    top: 0;
-    z-index: 5;
-    transform-origin: 50% 50%;
-}
 
 @media (max-width: 1340px) {
     .deco-wide.deco-eye, .deco-wide.deco-planet { display: none; }
@@ -610,16 +603,94 @@ kbd {
     .deco-wide { display: none; }
 }
 
-/* The plane flies behind the text and cards, not over them. */
-.deco-plane { z-index: 0; }
 .wrap, .app-hero > *:not(.deco) { position: relative; z-index: 1; }
 
-.deco-trail {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    transition: opacity 0.3s;
+/* ---------- Pointer and clicks ---------- */
+
+/* The pointer is a small riso paper plane (nose = the click point); pink over things you can click. */
+@media (pointer: fine) {
+    html {
+        cursor: url("/assets/cursor-plane@1x.png") 2 2, auto;
+        cursor: -webkit-image-set(url("/assets/cursor-plane@1x.png") 1x, url("/assets/cursor-plane@2x.png") 2x) 2 2, auto;
+        cursor: image-set(url("/assets/cursor-plane@1x.png") 1x, url("/assets/cursor-plane@2x.png") 2x) 2 2, auto;
+    }
+    a, button, summary, label, [role="button"] {
+        cursor: url("/assets/cursor-plane-link@1x.png") 2 2, pointer;
+        cursor: -webkit-image-set(url("/assets/cursor-plane-link@1x.png") 1x, url("/assets/cursor-plane-link@2x.png") 2x) 2 2, pointer;
+        cursor: image-set(url("/assets/cursor-plane-link@1x.png") 1x, url("/assets/cursor-plane-link@2x.png") 2x) 2 2, pointer;
+    }
+    input, textarea, p, li, dd, h1, h2, h3, code { cursor: inherit; }
 }
-.deco-trail path { stroke: var(--text); stroke-width: 2.5; }
-.deco-plane svg { filter: none; }
+
+/* A click: a ring and a spray of stars and dots in the inks. */
+.click-burst {
+    position: fixed;
+    z-index: 200;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.click-burst span {
+    position: absolute;
+    left: 0;
+    top: 0;
+    animation: burst 0.6s cubic-bezier(0.15, 0.8, 0.3, 1) forwards;
+}
+
+.click-burst .ring {
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
+    border: 3.5px solid var(--pink);
+    border-radius: 50%;
+    box-shadow: 2px 2px 0 var(--yellow);
+    animation-name: ring;
+}
+
+.click-burst .dot {
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+    border-radius: 50%;
+    background: var(--ink);
+}
+
+.click-burst .star {
+    width: 18px;
+    height: 18px;
+    margin: -9px 0 0 -9px;
+    background: var(--ink);
+    clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+}
+
+@keyframes burst {
+    0% { transform: translate(0, 0) scale(0.6) rotate(0); opacity: 1; }
+    65% { transform: translate(calc(var(--dx) * 0.9), calc(var(--dy) * 0.9)) scale(1) rotate(var(--spin)); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(0.4) rotate(var(--spin)); opacity: 0; }
+}
+
+@keyframes ring {
+    0% { transform: scale(0.2); opacity: 1; }
+    60% { opacity: 1; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* A tiny plane thrown off the pointer: up and to the right, then gliding down. */
+.thrown-plane {
+    position: fixed;
+    z-index: 200;
+    width: 30px;
+    margin: -12px 0 0 -4px;
+    pointer-events: none;
+    animation: throw 1.2s cubic-bezier(0.2, 0.7, 0.4, 1) forwards;
+}
+
+.thrown-plane svg { filter: none; }
+
+@keyframes throw {
+    0% { transform: translate(0, 0) rotate(-20deg) scale(0.6); opacity: 1; }
+    45% { transform: translate(70px, -46px) rotate(-6deg) scale(1); opacity: 1; }
+    100% { transform: translate(150px, -10px) rotate(14deg) scale(0.9); opacity: 0; }
+}
+
