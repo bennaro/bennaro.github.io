@@ -114,12 +114,12 @@ func txtmaker(_ out: String) {
     let edge = outline(tilt: tilt, page)
     let foldEdge = outline(tilt: tilt, width: 18, fold)
     let spark = mask { $0.addPath(star(center: CGPoint(x: 790, y: 830), outer: 120, inner: 34, points: 4)); $0.fillPath() }
-    let spark2 = mask { $0.addPath(star(center: CGPoint(x: 205, y: 300), outer: 56, inner: 16, points: 4)); $0.fillPath() }
+    let spark2 = mask { $0.addPath(star(center: CGPoint(x: 905, y: 690), outer: 58, inner: 17, points: 4)); $0.fillPath() }
     let bg = (0..<N * N).map { i in halftone(i, coverage: 0.85, cell: 14) }
     let navyInk = union(T, lines, edge, foldEdge)
     printIcon([
         (green, minus(minus(bg, pageM), union(spark, spark2)), 0, 0),
-        (pink, minus(union(shadow, shift(spark, 12, 12)), pageM), 0, 0),
+        (pink, minus(minus(union(shadow, shift(spark, 12, 12), shift(spark2, 8, 8)), pageM), union(spark, spark2)), 0, 0),
         (yellow, union(foldM, spark, spark2), -5, 4),
         (navy, navyInk, -6, -5),
     ], to: out)
