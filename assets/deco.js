@@ -49,10 +49,9 @@
       return '<path class="ink-pink" d="' + star + '" transform="translate(6 6)"/>' +
         '<path class="ink-yellow line" d="' + star + '"/>';
     },
-    // viewBox 0 0 160 80: a paper plane pointing right, with a dashed trail behind it
+    // a paper plane pointing right (drawn in 0 0 160 80, shown cropped to the plane)
     plane: function () {
-      return '<path class="trail" d="M4 62 Q34 40 58 56 T96 44"/>' +
-        '<path class="ink-pink" d="M70 46 L154 14 L104 66Z" transform="translate(4 5)"/>' +
+      return '<path class="ink-pink" d="M70 46 L154 14 L104 66Z" transform="translate(4 5)"/>' +
         '<path class="paper line" d="M70 46 L154 14 L104 66Z"/>' +
         '<path class="ink-yellow line" d="M154 14 L98 52 L104 72Z"/>' +
         '<path class="line" d="M154 14 L98 52"/>';
@@ -99,30 +98,73 @@
     });
   }
 
-  // ---- the plane: across the screen and back as you scroll down, nose along its path -------------------
+  // ---- the plane --------------------------------------------------------------------------------------
+  // Scrolling sets where the plane is headed (across the screen and back, lower as you go down the page).
+  // The plane follows with some lag, so it glides on when you stop; its nose points where it's actually
+  // going, it rocks like paper, and when nothing happens it floats forward and slowly sinks. Behind it, a
+  // dashed trail of where it has been: longer and more spaced out the faster it flies.
 
-  var plane;
-
-  function planeAt(progress) {
-    var w = window.innerWidth;
-    var h = window.innerHeight;
-    var size = w < 700 ? 90 : 140;
-    // one and a half crossings over the whole page, starting a third of the way in so it shows at once
-    var run = progress * 1.5 + 0.35;
-    var t = run % 1;
-    var dir = Math.floor(run) % 2 === 0 ? 1 : -1;
-    var x = dir > 0 ? -size + t * (w + size * 2) : w + size - t * (w + size * 2);
-    var y = h * (0.22 + 0.5 * progress) + Math.sin(t * Math.PI * 2) * h * 0.07;
-    var slope = Math.cos(t * Math.PI * 2) * h * 0.07 * Math.PI * 2 / (w + size * 2);
-    var angle = Math.atan(slope) * 180 / Math.PI;
-    plane.style.width = size + 'px';
-    plane.style.transform = 'translate(' + x.toFixed(1) + 'px,' + (y - size / 4).toFixed(1) + 'px) rotate(' +
-      (dir * angle).toFixed(1) + 'deg) scaleX(' + dir + ')';
-  }
+  var plane, trail, trailPath;
+  var pos = null, vel = { x: 0, y: 0 }, angle = 0, facing = 1, drift = 0, lastScroll = 0;
+  var points = [];
 
   function progress() {
     var max = document.documentElement.scrollHeight - window.innerHeight;
     return max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+  }
+
+  function size() { return window.innerWidth < 700 ? 70 : 110; }
+
+  /// Where scrolling wants the plane: one and a half crossings over the page, a third of the way in at the top.
+  function target() {
+    var w = window.innerWidth, h = window.innerHeight, s = size();
+    var run = progress() * 1.5 + 0.35;
+    var t = run % 1;
+    var dir = Math.floor(run) % 2 === 0 ? 1 : -1;
+    var span = w + s * 2;
+    var x = dir > 0 ? -s + t * span : w + s - t * span;
+    var y = h * (0.2 + 0.5 * progress()) + Math.sin(t * Math.PI * 2) * h * 0.08;
+    return { x: x + drift * dir, y: y };
+  }
+
+  function step(now) {
+    var s = size();
+    var goal = target();
+    if (!pos) pos = { x: goal.x, y: goal.y };
+    var idle = now - lastScroll > 400;
+    if (idle) drift = Math.min(drift + 0.35, 180);    // floats on a little by itself …
+    else drift *= 0.96;
+    var sink = idle ? Math.min(40, (now - lastScroll - 400) / 60) : 0;   // … and sinks slowly
+    var nx = pos.x + (goal.x - pos.x) * 0.07;
+    var ny = pos.y + (goal.y + sink - pos.y) * 0.07 + Math.sin(now / 520) * 0.35;
+    vel = { x: nx - pos.x, y: ny - pos.y };
+    pos = { x: nx, y: ny };
+
+    var speed = Math.hypot(vel.x, vel.y);
+    if (Math.abs(vel.x) > 0.4) facing = vel.x > 0 ? 1 : -1;
+    // nose along the motion (seen in the direction it faces), eased so it turns like paper, not a needle
+    var heading = speed > 0.15 ? Math.atan2(vel.y, Math.abs(vel.x)) * 180 / Math.PI : 6;
+    heading = Math.max(-40, Math.min(40, heading));
+    angle += (heading - angle) * 0.12;
+    var roll = Math.sin(now / 340) * (8 + Math.min(speed, 12) * 1.5);  // rocking, more when it's fast
+
+    plane.style.width = s + 'px';
+    plane.style.transform = 'translate(' + (pos.x - s / 2).toFixed(1) + 'px,' + (pos.y - s * 0.4).toFixed(1) +
+      'px) perspective(400px) scaleX(' + facing + ') rotate(' + angle.toFixed(1) + 'deg) rotateX(' + roll.toFixed(1) + 'deg)';
+
+    // trail: from the tail, kept longer the faster the plane goes
+    var rad = angle * Math.PI / 180;
+    var tail = { x: pos.x - facing * Math.cos(rad) * s * 0.42, y: pos.y + 4 - Math.sin(rad) * s * 0.42, t: now };
+    points.push(tail);
+    var keep = 250 + Math.min(speed, 20) * 70;        // milliseconds of trail
+    while (points.length && now - points[0].t > keep) points.shift();
+    if (points.length > 1) {
+      var d = 'M' + points.map(function (p) { return p.x.toFixed(1) + ' ' + p.y.toFixed(1); }).join(' L');
+      trailPath.setAttribute('d', d);
+      trailPath.setAttribute('stroke-dasharray', '3 ' + (6 + Math.min(speed, 20) * 1.4).toFixed(1));
+      trail.style.opacity = Math.min(0.7, speed / 3).toFixed(2);
+    }
+    window.requestAnimationFrame(step);
   }
 
   var queued = false;
@@ -132,10 +174,10 @@
     drifting.forEach(function (d) {
       d.el.style.translate = '0 ' + (-y * d.speed).toFixed(1) + 'px';
     });
-    if (plane) planeAt(progress());
   }
 
   function onScroll() {
+    lastScroll = performance.now();
     if (!queued) {
       queued = true;
       window.requestAnimationFrame(frame);
@@ -153,11 +195,17 @@
 
     place();
     if (!reduce) {
-      plane = make('plane', '0 0 160 80');
+      trail = document.createElement('div');
+      trail.className = 'deco-trail';
+      trail.setAttribute('aria-hidden', 'true');
+      trail.innerHTML = '<svg width="100%" height="100%"><path fill="none" stroke-linecap="round"/></svg>';
+      trailPath = trail.querySelector('path');
+      document.body.appendChild(trail);
+      plane = make('plane', '64 4 98 70');
       plane.classList.add('deco-plane');
       document.body.appendChild(plane);
       window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll);
+      window.requestAnimationFrame(step);
     }
     frame();
   });

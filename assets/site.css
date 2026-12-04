@@ -613,3 +613,13 @@ kbd {
 /* The plane flies behind the text and cards, not over them. */
 .deco-plane { z-index: 0; }
 .wrap, .app-hero > *:not(.deco) { position: relative; z-index: 1; }
+
+.deco-trail {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+.deco-trail path { stroke: var(--text); stroke-width: 2.5; }
+.deco-plane svg { filter: none; }
