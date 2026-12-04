@@ -567,3 +567,49 @@ kbd {
     .apps { grid-template-columns: 1fr; }
     .app-card img { width: 64px; height: 64px; }
 }
+
+/* ---------- Risograph figures (deco.js) ---------- */
+
+.has-deco { position: relative; isolation: isolate; }
+.content.has-deco, #apps.has-deco { overflow: visible; }
+
+.deco {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    will-change: translate;
+}
+
+.deco svg { display: block; width: 100%; height: auto; overflow: visible; filter: url(#riso-rough); }
+
+.deco .ink-pink { fill: var(--pink); }
+.deco .ink-yellow { fill: var(--yellow); }
+.deco .ink-blue { fill: var(--outline); }
+.deco .ink-dark { fill: #27306b; }
+.deco .paper { fill: var(--surface); }
+.deco .line { stroke: var(--text); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.deco path.line:not([class*="ink"]):not(.paper), .deco ellipse.line { fill: none; }
+.deco .stroke-pink, .deco .stroke-yellow { fill: none; stroke-width: 7; stroke-linecap: round; }
+.deco .stroke-pink { stroke: var(--pink); }
+.deco .stroke-yellow { stroke: var(--yellow); }
+.deco .trail { fill: none; stroke: var(--text); stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; opacity: 0.55; }
+
+.deco-plane {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 5;
+    transform-origin: 50% 50%;
+}
+
+@media (max-width: 1340px) {
+    .deco-wide.deco-eye, .deco-wide.deco-planet { display: none; }
+}
+
+@media (max-width: 900px) {
+    .deco-wide { display: none; }
+}
+
+/* The plane flies behind the text and cards, not over them. */
+.deco-plane { z-index: 0; }
+.wrap, .app-hero > *:not(.deco) { position: relative; z-index: 1; }
