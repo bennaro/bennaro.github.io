@@ -182,7 +182,7 @@ img { max-width: 100%; }
 
 .theme-toggle:active { transform: translate(2px, 3px); box-shadow: none; }
 
-/* Sunburst: a ring of rays fading out from a point, turning slowly. */
+/* Sunburst: a ring of rays fading out from a point. Only on the front page, and still. */
 .hero::before,
 .app-hero::before {
     content: "";
@@ -195,11 +195,9 @@ img { max-width: 100%; }
     background: repeating-conic-gradient(var(--ray-color, var(--rays)) 0deg 7.5deg, transparent 7.5deg 15deg);
     -webkit-mask-image: radial-gradient(circle at center, #000 0, transparent 30vmax);
     mask-image: radial-gradient(circle at center, #000 0, transparent 30vmax);
-    animation: spin 140s linear infinite;
     pointer-events: none;
 }
 
-@keyframes spin { to { transform: rotate(360deg); } }
 
 /* Home */
 
@@ -336,7 +334,7 @@ img { max-width: 100%; }
     --ray-color: var(--glow, var(--rays));
 }
 
-.app-hero::before { top: 210px; margin-top: -110vmax; opacity: 0.55; }
+.app-hero::before { display: none; }
 
 .app-hero > * { position: relative; }
 
