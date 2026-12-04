@@ -1,5 +1,6 @@
 // A few risograph figures in the margins: a sleeping moon, an eye, a ringed planet, swirls and sparkles,
-// drifting at their own pace as you scroll. Clicks spray a little riso burst and throw a paper plane.
+// drifting at their own pace as you scroll. Clicks spray a little riso burst (from the edges of a card or
+// button, which also presses in), and the pointer leaves a few small figures behind as it moves.
 // Flat inks with an off-register outline and slightly rough edges. Purely decorative: hidden from screen
 // readers, never in the way of a click, and still when reduced motion is asked for.
 (function () {
@@ -98,38 +99,87 @@
     });
   }
 
-  // ---- clicks -------------------------------------------------------------------------------------
-  // The pointer is a little riso paper plane (site.css). Each click sprays a small burst of stars and dots
-  // in the inks and throws a tiny plane off from the pointer.
+  // ---- clicks and the pointer trail -------------------------------------------------------------------
+  // The pointer is a little riso paper plane (site.css). A click on empty space sprays stars and dots
+  // around the pointer and throws a tiny plane; a click on a card or button presses it into its shadow and
+  // sprays from its edges. Moving the pointer leaves a few small figures behind that sink and fade.
 
   var INKS = ['var(--pink)', 'var(--yellow)', 'var(--outline)'];
+  var PRESSABLE = '.app-card, .button, .jump a, .theme-toggle, .contact';
 
-  function burst(x, y) {
+  function particle(kind, x, y, dx, dy, ink) {
+    return '<span class="' + kind + '" style="left:' + x.toFixed(0) + 'px;top:' + y.toFixed(0) + 'px;--dx:' +
+      dx.toFixed(0) + 'px;--dy:' + dy.toFixed(0) + 'px;--ink:' + ink + ';--spin:' +
+      (Math.random() * 180 - 90).toFixed(0) + 'deg"></span>';
+  }
+
+  function layer(html, life) {
     var box = document.createElement('div');
     box.className = 'click-burst';
     box.setAttribute('aria-hidden', 'true');
-    box.style.left = x + 'px';
-    box.style.top = y + 'px';
-    var html = '<span class="ring"></span>';
+    box.innerHTML = html;
+    document.body.appendChild(box);
+    setTimeout(function () { box.remove(); }, life);
+  }
+
+  /// Around the pointer: a ring, nine bits flying out, and a thrown plane.
+  function burstAt(x, y) {
+    var html = '<span class="ring" style="left:' + x + 'px;top:' + y + 'px"></span>';
     for (var i = 0; i < 9; i++) {
       var a = (i / 9) * Math.PI * 2 + Math.random() * 0.5;
       var dist = 26 + Math.random() * 22;
-      var kind = i % 3 === 0 ? 'star' : 'dot';
-      html += '<span class="' + kind + '" style="--dx:' + (Math.cos(a) * dist).toFixed(0) + 'px;--dy:' +
-        (Math.sin(a) * dist).toFixed(0) + 'px;--ink:' + INKS[i % 3] + ';--spin:' + (Math.random() * 180 - 90).toFixed(0) + 'deg"></span>';
+      html += particle(i % 3 === 0 ? 'star' : 'dot', x, y, Math.cos(a) * dist, Math.sin(a) * dist, INKS[i % 3]);
     }
-    box.innerHTML = html;
-    document.body.appendChild(box);
-
-    // a tiny plane thrown up and to the right, gliding down as it goes
+    layer(html, 700);
     var p = make('plane', '64 4 98 70');
     p.classList.add('thrown-plane');
     p.style.left = x + 'px';
     p.style.top = y + 'px';
     document.body.appendChild(p);
-
-    setTimeout(function () { box.remove(); }, 700);
     setTimeout(function () { p.remove(); }, 1300);
+  }
+
+  /// From the edges of a card or button: bits start on its outline and fly outwards.
+  function burstFrom(el) {
+    var r = el.getBoundingClientRect();
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    var count = Math.min(22, 10 + Math.round((r.width + r.height) / 60));
+    var html = '';
+    for (var i = 0; i < count; i++) {
+      var a = (i / count) * Math.PI * 2 + Math.random() * 0.3;
+      // the point where a ray from the middle leaves the rectangle
+      var k = Math.min(Math.abs(r.width / 2 / (Math.cos(a) || 1e-6)), Math.abs(r.height / 2 / (Math.sin(a) || 1e-6)));
+      var x = cx + Math.cos(a) * k, y = cy + Math.sin(a) * k;
+      var dist = 18 + Math.random() * 26;
+      html += particle(i % 3 === 0 ? 'star' : 'dot', x, y, Math.cos(a) * dist, Math.sin(a) * dist, INKS[i % 3]);
+    }
+    layer(html, 700);
+    el.classList.remove('pressed');
+    void el.offsetWidth;                               // restart the press animation
+    el.classList.add('pressed');
+    setTimeout(function () { el.classList.remove('pressed'); }, 500);
+  }
+
+  var last = null;
+  var trailCount = 0;
+
+  /// A small figure behind the pointer every ~36px of movement, at most a dozen at once.
+  function trailAt(x, y) {
+    if (last && Math.hypot(x - last.x, y - last.y) < 36) return;
+    last = { x: x, y: y };
+    if (trailCount > 12) return;
+    var kinds = ['dot', 'dot', 'star', 'swirl'];
+    var kind = kinds[Math.floor(Math.random() * kinds.length)];
+    var el = document.createElement('span');
+    el.className = 'trail-bit ' + kind;
+    el.setAttribute('aria-hidden', 'true');
+    el.style.left = (x - 6 + Math.random() * 12).toFixed(0) + 'px';
+    el.style.top = (y + 6 + Math.random() * 10).toFixed(0) + 'px';
+    el.style.setProperty('--ink', INKS[Math.floor(Math.random() * 3)]);
+    el.style.setProperty('--spin', (Math.random() * 240 - 120).toFixed(0) + 'deg');
+    document.body.appendChild(el);
+    trailCount++;
+    setTimeout(function () { el.remove(); trailCount--; }, 900);
   }
 
   function frame() {
@@ -160,8 +210,22 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     if (!reduce && window.matchMedia('(pointer: fine)').matches) {
       document.addEventListener('pointerdown', function (e) {
-        if (e.button === 0) burst(e.clientX, e.clientY);
+        if (e.button !== 0) return;
+        var target = e.target.closest && e.target.closest(PRESSABLE);
+        if (target) burstFrom(target);
+        else burstAt(e.clientX, e.clientY);
       });
+      // Let a card's press play before its link opens (plain clicks only; ⌘-click etc. work as usual).
+      document.addEventListener('click', function (e) {
+        var card = e.target.closest && e.target.closest('a.app-card');
+        if (!card || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (card.target && card.target !== '_self') return;
+        e.preventDefault();
+        setTimeout(function () { window.location.href = card.href; }, 260);
+      });
+      document.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'mouse') trailAt(e.clientX, e.clientY);
+      }, { passive: true });
     }
     frame();
   });

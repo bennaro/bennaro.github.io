@@ -631,10 +631,10 @@ kbd {
     pointer-events: none;
 }
 
+.click-burst { left: 0; top: 0; }
+
 .click-burst span {
     position: absolute;
-    left: 0;
-    top: 0;
     animation: burst 0.6s cubic-bezier(0.15, 0.8, 0.3, 1) forwards;
 }
 
@@ -692,5 +692,48 @@ kbd {
     0% { transform: translate(0, 0) rotate(-20deg) scale(0.6); opacity: 1; }
     45% { transform: translate(70px, -46px) rotate(-6deg) scale(1); opacity: 1; }
     100% { transform: translate(150px, -10px) rotate(14deg) scale(0.9); opacity: 0; }
+}
+
+/* A pressed card or button: pushed into its shadow, then back with a little wobble. */
+.pressed { animation: press 0.45s cubic-bezier(0.3, 1.6, 0.5, 1); }
+
+@keyframes press {
+    0% { translate: 0 0; rotate: 0deg; }
+    30% { translate: 4px 5px; rotate: -0.8deg; }
+    60% { translate: -1px -2px; rotate: 0.6deg; }
+    100% { translate: 0 0; rotate: 0deg; }
+}
+
+/* The pointer trail: small figures that sink, turn and fade. */
+.trail-bit {
+    position: fixed;
+    z-index: 150;
+    pointer-events: none;
+    animation: trail 0.9s ease-out forwards;
+}
+
+.trail-bit.dot { width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; background: var(--ink); }
+
+.trail-bit.star {
+    width: 11px;
+    height: 11px;
+    margin: -5.5px;
+    background: var(--ink);
+    clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+}
+
+.trail-bit.swirl {
+    width: 11px;
+    height: 11px;
+    margin: -5.5px;
+    border: 2.5px solid var(--ink);
+    border-right-color: transparent;
+    border-radius: 50%;
+}
+
+@keyframes trail {
+    0% { transform: scale(0.4) rotate(0); opacity: 0; }
+    20% { transform: scale(1) rotate(calc(var(--spin) * 0.2)); opacity: 0.9; }
+    100% { transform: translateY(22px) scale(0.3) rotate(var(--spin)); opacity: 0; }
 }
 
