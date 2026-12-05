@@ -758,6 +758,11 @@ kbd {
 .deco .cable { stroke: var(--text); stroke-width: 7; }
 .deco .cable-shadow { stroke: var(--pink); stroke-width: 7; }
 .deco .cable-mouse { transition: opacity 0.4s; }
+.deco .ink-cream { fill: #f4ecd8; }
+.deco .ink-pink-dark { fill: #b8336a; }
+.deco .mouse-edge { stroke: #27306b; stroke-width: 4; }
+.deco .mouse-ink { stroke: #27306b; stroke-width: 3; fill: none; stroke-linecap: round; }
+
 
 /* ---------- Screenshots on app pages ---------- */
 

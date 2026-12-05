@@ -238,10 +238,17 @@
     el.style.cssText = (side === 'left' ? 'left:-250px' : 'right:-250px') + ';top:40px;width:' + w + 'px';
     el.innerHTML = '<svg viewBox="0 0 ' + w + ' ' + height + '" style="height:' + height + 'px">' +
       '<path class="cable-shadow" d="' + d + '" transform="translate(4 4)"/><path class="cable" d="' + d + '"/>' +
+      // the phone-shaped mouse from the app icon: a cream phone with two buttons, a 3D wheel, speakers and port
       '<g class="cable-mouse" transform="translate(' + (x - 34).toFixed(1) + ' ' + (end - 6) + ')">' +
-      '<rect class="ink-pink" x="4" y="6" width="68" height="104" rx="34"/>' +
-      '<rect class="ink-dark line" x="0" y="0" width="68" height="104" rx="34"/>' +
-      '<path class="line light" d="M34 2 L34 44 M2 46 Q34 56 66 46"/><rect class="ink-pink" x="29" y="14" width="10" height="20" rx="5"/>' +
+      '<rect class="ink-dark" x="6" y="7" width="68" height="124" rx="18"/>' +
+      '<rect class="ink-cream mouse-edge" x="0" y="0" width="68" height="124" rx="18"/>' +
+      '<path class="mouse-ink" d="M34 0 L34 46 M0 48 L68 48"/>' +
+      '<rect class="ink-pink-dark" x="27.5" y="13" width="13" height="23" rx="6.5"/>' +
+      '<rect class="ink-pink" x="27.5" y="11" width="13" height="20" rx="6.5"/>' +
+      '<rect class="ink-cream" x="30.5" y="14" width="3" height="7" rx="1.5" opacity=".7"/>' +
+      '<g class="ink-dark"><circle cx="14" cy="114" r="1.8"/><circle cx="19.5" cy="114" r="1.8"/><circle cx="25" cy="114" r="1.8"/>' +
+      '<rect x="29" y="112" width="10" height="4" rx="2"/>' +
+      '<circle cx="43" cy="114" r="1.8"/><circle cx="48.5" cy="114" r="1.8"/><circle cx="54" cy="114" r="1.8"/></g>' +
       '</g></svg>';
     host.classList.add('has-deco');
     host.appendChild(el);
