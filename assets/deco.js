@@ -186,6 +186,14 @@
       ['tag', '.content', 'right:-190px;top:560px', 120, -0.05, true, '.HTML'],
       ['sparkle', '.content', 'left:-90px;top:900px', 34, 0.2, true]
     ],
+    leftoff: [
+      ['moon', '.app-hero', 'left:9%;top:18%', 90, 0.15, false],
+      ['sparkle', '.app-hero', 'right:14%;top:22%', 36, 0.3, true],
+      ['clock', '.app-hero', 'right:10%;bottom:10%', 80, 0.2, true],
+      ['tag', '.content', 'left:-190px;top:140px', 120, 0.07, true, '.MD'],
+      ['clock', '.content', 'right:-170px;top:620px', 100, -0.05, true],
+      ['sparkle', '.content', 'left:-90px;top:1100px', 30, 0.2, true]
+    ],
     phonemouse: [
       ['sparkle', '.app-hero', 'left:12%;top:24%', 40, 0.25, true],
       ['sparkle', '.app-hero', 'right:14%;bottom:20%', 30, 0.3, true]

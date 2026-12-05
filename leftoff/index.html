@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leftoff – Pick up where you left off</title>
+<meta name="description" content="Leftoff: a work diary Claude Code keeps for you. Each day starts with what you did yesterday, what to pick up and the loose threads.">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="icon" href="/assets/favicon-64.png?v=2" type="image/png" sizes="64x64">
+<link rel="icon" href="/assets/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="/assets/site.css?v=riso14">
+<script src="/assets/theme.js?v=riso12"></script>
+<script src="/assets/deco.js?v=10" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Benjamin Naro</a>
+    <nav>
+      <a href="/#apps">Apps</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+    </nav>
+  </div>
+</header>
+<section class="app-hero" style="--glow: rgba(242, 193, 78, 0.34)">
+  <img src="/assets/images/leftoff-icon.png" alt="Leftoff">
+  <h1>Leftoff</h1>
+  <p>A work diary that Claude Code keeps for you. Pick up where you left off, on any Mac.</p>
+  <br><a class="button" href="#install">Install the plugin<small>Free · Claude Code on Mac</small></a>
+  <div class="jump"><a href="#how">How it works</a><a href="#commands">Commands</a><a href="#app">The app</a><a href="#privacy">Privacy</a></div>
+</section>
+<main class="wrap narrow content">
+  <h2>Every morning starts where yesterday ended</h2>
+  <p>The first chat of the day opens with what you did yesterday, what to pick up, and the loose threads: things you offered, promised or put off. Switch from your MacBook to your Mac mini and the new chat already knows where you left off.</p>
+
+  <h2 id="install">Install</h2>
+  <p>In a terminal, with Claude Code installed:</p>
+  <pre class="codeblock"><code>claude plugin marketplace add bennaro/leftoff
+claude plugin install leftoff@bennaro</code></pre>
+  <p>Start a new Claude Code session. From tomorrow, it opens with yesterday's recap. The source is on <a href="https://github.com/bennaro/leftoff">GitHub</a>.</p>
+
+  <h2 id="how">How it works</h2>
+  <div class="steps">
+    <div class="step"><strong>Capture</strong><p>After each reply, the new messages are added to today's notes. No model call and no delay.</p></div>
+    <div class="step"><strong>Summary</strong><p>The first session of a new day sums up the finished days in the background, with your own Claude. On Mondays, the week too.</p></div>
+    <div class="step"><strong>Context</strong><p>New sessions get the latest on the project you're in. The first one of the day gets yesterday's recap.</p></div>
+    <div class="step"><strong>Handoff</strong><p><code>/leftoff:handoff</code> writes a short note on where you stopped, for your other machine.</p></div>
+  </div>
+
+  <h2 id="commands">Commands</h2>
+  <ul>
+    <li><code>/leftoff:yesterday</code> shows yesterday's recap.</li>
+    <li><code>/leftoff:week</code> shows the week.</li>
+    <li><code>/leftoff:handoff</code> leaves a note for your other machine.</li>
+    <li><code>/leftoff:note &lt;text&gt;</code> adds a note to today.</li>
+    <li>In the shell: <code>leftoff show</code>, <code>note</code>, <code>summarize</code>, <code>where</code>.</li>
+  </ul>
+
+  <h2>Settings</h2>
+  <p>Settings are in <code>Leftoff/config.json</code>:</p>
+  <pre class="codeblock"><code>{
+  "language": "nb",
+  "merge_accounts": true,
+  "account_names": {"main": "work", "personal": "personal"}
+}</code></pre>
+  <ul>
+    <li><strong>language:</strong> <code>"en"</code> (default) or <code>"nb"</code> for Norwegian.</li>
+    <li><strong>merge_accounts:</strong> one diary for all your Claude accounts on this Mac. Every session is tagged with its account.</li>
+    <li><strong>account_names:</strong> what to call each account.</li>
+  </ul>
+
+  <h2 id="app">The app for Mac and iPhone</h2>
+  <p>The Leftoff app reads the same folder and shows your diary: <strong>Today</strong> (what to continue and the loose threads first), <strong>Calendar</strong>, <strong>Open</strong> (everything still to do, tick it off), <strong>Weeks</strong> and <strong>Setup</strong>. Ticks are written back to the diary, and ticked threads stop carrying over. It can also put each day in a «Leftoff» calendar.</p>
+
+  <h2>Common questions</h2>
+  <details><summary>Does it slow Claude Code down?</summary><p>No. Saving the day's notes is a plain file write after each reply. The summary runs once a day, in the background.</p></details>
+  <details><summary>I use more than one Mac</summary><p>Keep the Leftoff folder in iCloud Drive (the default on a Mac), and both machines read and write the same diary.</p></details>
+  <details><summary>I have more than one Claude account</summary><p>Each account only sees its own conversations. Turn on <code>merge_accounts</code> to get one diary with every session tagged by account.</p></details>
+
+  <h2 id="privacy">Privacy</h2>
+  <div class="box">
+    <p><strong>Leftoff has no server and collects nothing.</strong> Your diary is plain Markdown in a folder of your own: iCloud Drive › Leftoff on a Mac, <code>~/Leftoff</code>, or wherever <code>LEFTOFF_DIR</code> points.</p>
+  </div>
+  <ul>
+    <li>The only thing sent anywhere is the daily summary request to Claude, made the same way as your own sessions.</li>
+    <li>No accounts, analytics, tracking or ads.</li>
+    <li>Turn on Advanced Data Protection in iCloud for end-to-end encryption of the folder.</li>
+    <li>The app only reads and writes that folder, and the «Leftoff» calendar if you turn it on.</li>
+  </ul>
+
+  <div class="contact">
+    <div><p><strong>Questions, feedback or found a bug?</strong></p><p>Usually answered within 24–48 hours.</p></div>
+    <a class="button" style="margin:0" href="mailto:bennaro1@gmail.com">bennaro1@gmail.com</a>
+  </div>
+  <p class="updated">Last updated: December 2026</p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Benjamin Naro &middot; Norway</span>
+    <nav>
+      <a href="mailto:bennaro1@gmail.com">bennaro1@gmail.com</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

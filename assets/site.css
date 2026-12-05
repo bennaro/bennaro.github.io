@@ -802,3 +802,10 @@ kbd {
 
 /* Figures in the content never make the page longer (they may still hang out to the sides). */
 .content.has-deco, #apps.has-deco { overflow-y: clip; overflow-x: visible; }
+
+/* ---------- Code on app pages (Leftoff) ---------- */
+.content pre.codeblock { margin: 16px 0; padding: 16px 18px; border-radius: 14px; background: var(--surface); border: 2px solid var(--text);
+  box-shadow: 5px 6px 0 var(--yellow); overflow-x: auto; }
+.content pre.codeblock code { font: 600 14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text); white-space: pre; }
+.content :not(pre) > code { font: 600 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; padding: 1px 6px; border-radius: 6px;
+  background: var(--surface); color: var(--text); }
