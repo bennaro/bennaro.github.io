@@ -596,7 +596,7 @@ kbd {
 
 
 @media (max-width: 1340px) {
-    .deco-wide.deco-eye, .deco-wide.deco-planet { display: none; }
+    .deco-wide.deco-eye, .deco-wide.deco-planet, .deco-wide.deco-sun { display: none; }
 }
 
 @media (max-width: 900px) {

@@ -137,6 +137,20 @@
       return '<path class="ink-pink" d="' + star + '" transform="translate(6 6)"/>' +
         '<path class="ink-yellow line" d="' + star + '"/>';
     },
+    // a big smiling sun with wavy rays, for the front page
+    sun: function () {
+      var rays = '';
+      for (var k = 0; k < 12; k++) {
+        var a = k / 12 * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
+        var x1 = 60 + c * 40, y1 = 60 + s * 40, x2 = 60 + c * 58, y2 = 60 + s * 58;
+        var mx = 60 + c * 49 - s * 6, my = 60 + s * 49 + c * 6;
+        rays += 'M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1) + ' ';
+      }
+      return '<path class="stroke-pink" d="' + rays + '" transform="translate(4 4)"/><path class="stroke-yellow" d="' + rays + '"/>' +
+        '<circle class="ink-pink" cx="64" cy="64" r="32"/><circle class="ink-yellow line" cx="60" cy="60" r="32"/>' +
+        '<path class="line" d="M46 56 q5 -6 10 0 M64 56 q5 -6 10 0"/><path class="line" d="M48 68 q12 12 24 0"/>' +
+        '<circle class="ink-pink" cx="44" cy="66" r="4"/><circle class="ink-pink" cx="76" cy="66" r="4"/>';
+    },
     // a paper plane pointing right (drawn in 0 0 160 80, shown cropped to the plane)
     plane: function () {
       return '<path class="ink-pink" d="M70 46 L154 14 L104 66Z" transform="translate(4 5)"/>' +
@@ -157,7 +171,9 @@
       ['sparkle', '.hero', 'right:30%;top:62%', 34, 0.3, true],
       ['eye', '#apps', 'right:-150px;top:20px', 100, -0.08, true],
       ['planet', '#apps', 'left:-170px;bottom:140px', 110, 0.1, true],
-      ['sparkle', '#apps', 'left:-60px;top:38%', 26, 0.25, true]
+      ['sparkle', '#apps', 'left:-60px;top:38%', 26, 0.25, true],
+      ['sun', '#apps', 'right:-330px;top:40%', 280, 0.06, true, null, 0.04],
+      ['sparkle', '#apps', 'right:-70px;bottom:30px', 30, 0.3, true]
     ],
     ninjaalarm: [
       ['shuriken', '.app-hero', 'left:9%;top:20%', 70, 0.25, false, null, 0.6],
