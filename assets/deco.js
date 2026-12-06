@@ -89,7 +89,7 @@
     },
     coin: function () {
       return '<circle class="ink-pink" cx="64" cy="64" r="38"/><circle class="ink-yellow line" cx="60" cy="60" r="38"/>' +
-        '<circle class="line" cx="60" cy="60" r="28"/>' + label(60, 72, 30, 'kr', 'fill-navy');
+        '<circle class="line" cx="60" cy="60" r="28"/>' + label(60, 72, 34, '$', 'fill-navy');
     },
     note: function () {
       return '<rect class="ink-pink" x="8" y="30" width="104" height="60" rx="6" transform="translate(5 6) rotate(-8 60 60)"/>' +
