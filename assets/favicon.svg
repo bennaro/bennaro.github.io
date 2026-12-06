@@ -1,5 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#27306b"/>
-  <text x="35" y="47" font-family="Impact, 'Arial Narrow', sans-serif" font-size="40" font-weight="900" fill="#ff5fa8" text-anchor="middle">B</text>
-  <text x="32" y="44" font-family="Impact, 'Arial Narrow', sans-serif" font-size="40" font-weight="900" fill="#f4ecd8" text-anchor="middle">B</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 6 112 112">
+  <defs><mask id="m"><rect x="0" y="0" width="130" height="130" fill="#fff"/><circle cx="82" cy="44" r="40" fill="#000"/></mask></defs>
+  <circle cx="65" cy="65" r="46" fill="#ff5fa8" mask="url(#m)"/>
+  <circle cx="60" cy="60" r="46" fill="#ffc42e" mask="url(#m)" stroke="#27306b" stroke-width="0"/>
+  <path d="M28 70 q9 8 18 0" fill="none" stroke="#27306b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M37 93 l-4 7 M46 95 l-2 8 M55 95 l0 8" fill="none" stroke="#27306b" stroke-width="4" stroke-linecap="round"/>
 </svg>
