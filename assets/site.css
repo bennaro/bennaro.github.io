@@ -809,3 +809,68 @@ kbd {
 .content pre.codeblock code { font: 600 14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text); white-space: pre; }
 .content :not(pre) > code { font: 600 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; padding: 1px 6px; border-radius: 6px;
   background: var(--surface); color: var(--text); }
+
+/* App pages in the app's own ink: data-app on <html>. The top is the colour itself, flat, with the sunburst from
+   the app's store pictures; the rest of the page is the same paper with a little of the colour in it. */
+
+[data-app="pocketpoker"] { --app: #1c6b33; }
+[data-app="ninjaalarm"] { --app: #6347ba; }
+[data-app="phonemouse"] { --app: #ee8f3a; --app-text: #27306b; }
+[data-app="txtmaker"] { --app: #17693f; }
+[data-app="leftoff"] { --app: #f2bd2c; --app-text: #27306b; }
+[data-app="telleskjema"] { --app: #35433b; }
+[data-app="whosthatpokemon"] { --app: #b02e22; }
+
+:root[data-app][data-app] {
+    --bg: color-mix(in srgb, var(--app) 13%, #f8f1df);
+    --surface: color-mix(in srgb, var(--app) 4%, #fdf8ec);
+    --surface-2: #fffaf0;
+    --line: color-mix(in srgb, var(--app) 38%, #e6dabd);
+    --muted: #484c70;
+    --faint: #5d6080;
+    --dots: color-mix(in srgb, var(--app) 22%, transparent);
+    --outline: color-mix(in srgb, var(--app) 80%, #27306b);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root[data-app][data-app]:not([data-theme="light"]) {
+        --bg: color-mix(in srgb, var(--app) 17%, #0d0e14);
+        --surface: color-mix(in srgb, var(--app) 27%, #12131b);
+        --surface-2: color-mix(in srgb, var(--app) 36%, #14151e);
+        --line: color-mix(in srgb, var(--app) 48%, #14151e);
+        --muted: #cfc8ba;
+        --faint: #b0aa9e;
+        --outline: color-mix(in srgb, var(--app) 75%, #f4ecd8);
+    }
+}
+
+:root[data-app][data-app][data-theme="dark"] {
+    --bg: color-mix(in srgb, var(--app) 17%, #0d0e14);
+    --surface: color-mix(in srgb, var(--app) 27%, #12131b);
+    --surface-2: color-mix(in srgb, var(--app) 36%, #14151e);
+    --line: color-mix(in srgb, var(--app) 48%, #14151e);
+    --muted: #cfc8ba;
+    --faint: #b0aa9e;
+    --outline: color-mix(in srgb, var(--app) 75%, #f4ecd8);
+}
+
+[data-app] .app-hero {
+    --outline: #27306b;
+    --title-fill: #f8f1df;
+    --ray-color: rgba(255, 255, 255, 0.08);
+    background: var(--app);
+}
+
+[data-app] .app-hero::before { display: block; top: 148px; margin-top: -110vmax; -webkit-mask-image: none; mask-image: none; }
+[data-app] .app-hero p { color: var(--app-text, #f8f1df); }
+[data-app] .app-hero p:not(.tag) { font-weight: 500; }
+[data-app] .app-hero .tag { color: #27306b; background: #f8f1df; }
+[data-app] .app-hero img { display: block; margin-inline: auto; border: 4px solid #f8f1df; box-shadow: 6px 7px 0 #27306b; }
+[data-app] .app-hero .button { box-shadow: 5px 6px 0 #27306b; }
+[data-app] .app-hero .jump a { border-color: #27306b; background: #f8f1df; color: #27306b; box-shadow: 3px 3px 0 #27306b; }
+
+/* The colour runs on behind the upper half of the screenshots. */
+[data-app] .app-hero + .shots { background: linear-gradient(var(--app) 50%, transparent 50%); }
+
+/* Yellow on yellow: the button turns navy. */
+[data-app="leftoff"] .app-hero .button { background: #27306b; color: #f8f1df; box-shadow: 5px 6px 0 var(--pink); }
