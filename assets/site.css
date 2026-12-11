@@ -874,3 +874,35 @@ kbd {
 
 /* Yellow on yellow: the button turns navy. */
 [data-app="leftoff"] .app-hero .button { background: #27306b; color: #f8f1df; box-shadow: 5px 6px 0 var(--pink); }
+
+/* PhoneMouse: orange all the way down, not only at the top. */
+:root[data-app="phonemouse"][data-app] {
+    --bg: #fbd9ae;
+    --surface: #fff0dc;
+    --line: #e9a866;
+    --outline: #d96f1c;
+    --shadow: #ee8f3a;
+    --pink: #ee8f3a;
+}
+
+/* Leftoff: yellow on top, pink paper below, like the bookmark in the icon. */
+:root[data-app="leftoff"][data-app] {
+    --bg: #ffdbe6;
+    --surface: #fff6e0;
+    --line: #f3a3c0;
+    --outline: #f2bd2c;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root[data-app="phonemouse"][data-app]:not([data-theme="light"]) { --bg: #40210d; --surface: #5a3014; --surface-2: #6b3a19; --line: #8f5226; --outline: #ffb066; --muted: #ecd6bf; --faint: #d3b799; }
+    :root[data-app="leftoff"][data-app]:not([data-theme="light"]) { --bg: #3a1529; --surface: #52203b; --surface-2: #632848; --line: #8a3d66; --outline: #f2bd2c; --muted: #ecd0dc; --faint: #d3adbf; }
+}
+
+:root[data-app="phonemouse"][data-app][data-theme="dark"] { --bg: #40210d; --surface: #5a3014; --surface-2: #6b3a19; --line: #8f5226; --outline: #ffb066; --muted: #ecd6bf; --faint: #d3b799; }
+:root[data-app="leftoff"][data-app][data-theme="dark"] { --bg: #3a1529; --surface: #52203b; --surface-2: #632848; --line: #8a3d66; --outline: #f2bd2c; --muted: #ecd0dc; --faint: #d3adbf; }
+
+[data-app="phonemouse"] .app-hero h1 { --pink: #fff0dc; --title-fill: #fff6e8; }
+[data-app="phonemouse"] .app-hero + .shots { background: var(--app); padding-bottom: 36px; }
+[data-app="leftoff"] .app-hero img { box-shadow: 6px 7px 0 var(--pink); }
+[data-app="leftoff"] .app-hero .jump a { box-shadow: 3px 3px 0 var(--pink); }
+[data-app="phonemouse"] .content li::marker { color: var(--outline); }
